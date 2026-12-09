@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="/css/styles.css">
+  <title>Administrator login · UniVibe</title>
+</head>
+<body>
+  <main id="main" class="auth-wrap">
+    <aside class="auth-aside admin">
+      <a class="brand" href="/"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 5.5v6.5a5.5 5.5 0 0 0 11 0V8.5" stroke="#fff" stroke-width="2.4"/><circle cx="12" cy="12" r="1.7" fill="#1fc8a6" stroke="none"/><circle cx="17.5" cy="4.6" r="2.6" fill="#1fc8a6" stroke="none"/></svg></span><span>UniVibe<small>Administrator portal</small></span></a>
+      <div class="note-below">
+        <h2>Manage university events with confidence.</h2>
+        <p>Publish and update events, follow student registrations and export participation reports to Excel.</p>
+        <ul class="feature-list">
+          <li><span class="fi"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg></span>Add, edit and delete events</li>
+          <li><span class="fi"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.5 3.5-5.5 6.5-5.5s5.5 2 6.5 5.5"/></svg></span>View student registrations per event</li>
+          <li><span class="fi"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>Reports, statistics and Excel export</li>
+        </ul>
+      </div>
+    </aside>
+    <section class="auth-main">
+      <div class="auth-card">
+        <span class="badge badge-neutral">Authorized staff only</span>
+        <h1 class="note-below">Administrator login</h1>
+        <p class="sub">Sign in with your administrator account. Administrator accounts are created by the system team.</p>
+        <div id="form-alert" aria-live="assertive"></div>
+        <form id="admin-login-form" novalidate>
+          <div class="field">
+            <label for="email">Email address <span class="req" aria-hidden="true">*</span></label>
+            <input class="input" id="email" name="email" type="email" autocomplete="username" placeholder="admin@univibe.com" required>
+            <div class="field-error"></div>
+          </div>
+          <div class="field">
+            <label for="password">Password <span class="req" aria-hidden="true">*</span></label>
+            <input class="input" id="password" name="password" type="password" autocomplete="current-password" required data-reveal>
+            <div class="field-error"></div>
+          </div>
+          <button class="btn btn-primary btn-lg btn-block" type="submit">Log in</button>
+        </form>
+        <p class="auth-switch"><a href="/">← Back to the student site</a></p>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="/js/admin/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="/css/styles.css">
+  <title>Event Management · UniVibe Admin</title>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="admin-shell">
+    <aside id="admin-sidebar" class="admin-sidebar"></aside>
+    <div class="admin-main">
+      <header id="admin-topbar"></header>
+      <main id="main" class="admin-content">
+        <div class="admin-page-head">
+          <div>
+            <h1>Event Management</h1>
+            <p>Add new university events, update their details or remove them.</p>
+          </div>
+          <button class="btn btn-primary" type="button" id="add-event-btn">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            Add Event
+          </button>
+        </div>
+
+        <div class="kpi-grid" id="kpis"></div>
+        <div id="page-alert" aria-live="polite"></div>
+
+        <section class="card">
+          <div class="toolbar">
+            <label class="search-field">
+              <span class="sr-only">Search events</span>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <input class="input" type="search" id="table-search" placeholder="Search by title or location">
+            </label>
+            <label class="sr-only" for="table-category">Category</label>
+            <select class="select" id="table-category"><option value="">All categories</option></select>
+            <label class="sr-only" for="table-when">Show</label>
+            <select class="select" id="table-when">
+              <option value="all">All events</option>
+              <option value="upcoming">Upcoming only</option>
+              <option value="past">Past only</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table class="data" aria-describedby="events-caption">
+              <caption class="sr-only" id="events-caption">University events with date, time, location, category and capacity</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Event</th>
+                  <th scope="col">Date &amp; time</th>
+                  <th scope="col">Location</th>
+                  <th scope="col">Category</th>
+                  <th scope="col">Capacity</th>
+                  <th scope="col">Registrations</th>
+                  <th scope="col" class="num">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="events-body"></tbody>
+            </table>
+          </div>
+          <div id="table-state"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <dialog class="modal wide" id="event-dialog" aria-labelledby="event-dialog-title">
+    <form id="event-form" novalidate>
+      <div class="modal-head">
+        <h2 id="event-dialog-title">Add Event</h2>
+        <button class="btn btn-ghost btn-icon" type="button" data-close aria-label="Close">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div id="form-alert" aria-live="assertive"></div>
+        <div class="form-grid">
+          <div class="field span-2">
+            <label for="title">Title <span class="req" aria-hidden="true">*</span></label>
+            <input class="input" id="title" name="title" type="text" maxlength="150" required>
+            <div class="field-error"></div>
+          </div>
+          <div class="field span-2">
+            <label for="description">Description <span class="req" aria-hidden="true">*</span></label>
+            <textarea class="textarea" id="description" name="description" maxlength="5000" required></textarea>
+            <div class="field-error"></div>
+          </div>
+          <div class="field">
+            <label for="eventDate">Date <span class="req" aria-hidden="true">*</span></label>
+            <input class="input" id="eventDate" name="eventDate" type="date" required>
+            <div class="field-error"></div>
+          </div>
+          <div class="field">
+            <label for="eventTime">Time <span class="req" aria-hidden="true">*</span></label>
+            <input class="input" id="eventTime" name="eventTime" type="time" required>
+            <div class="field-error"></div>
+          </div>
+          <div class="field span-2">
+            <label for="location">Location <span class="req" aria-hidden="true">*</span></label>
+            <input class="input" id="location" name="location" type="text" maxlength="150" placeholder="e.g. Main Auditorium, Dammam Campus" required>
+            <div class="field-error"></div>
+          </div>
+          <div class="field">
+            <label for="category">Category <span class="req" aria-hidden="true">*</span></label>
+            <select class="select" id="category" name="category" required><option value="">Select a category</option></select>
+            <div class="field-error"></div>
+          </div>
+          <div class="field">
+            <label for="capacity">Capacity <span class="req" aria-hidden="true">*</span></label>
+            <input class="input" id="capacity" name="capacity" type="number" min="1" step="1" inputmode="numeric" required>
+            <span class="field-hint" id="capacity-hint">Maximum number of students who can register.</span>
+            <div class="field-error"></div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-secondary" type="button" data-close>Cancel</button>
+        <button class="btn btn-primary" type="submit" id="event-submit">Add Event</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="/js/admin/events.js"></script>
+</body>
+</html>

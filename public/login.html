@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="/css/styles.css">
+  <title>Student login · UniVibe</title>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header id="site-header" class="site-header"></header>
+  <main id="main" class="auth-wrap">
+    <aside class="auth-aside">
+      <span class="eyebrow"><span class="dot"></span>UniVibe for students</span>
+      <h2>All of campus life, in one place.</h2>
+      <p>Create a free account with your email to register for events, keep track of your plans and manage your profile.</p>
+      <ul class="feature-list">
+        <li><span class="fi"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>Search and filter events by category or date</li>
+        <li><span class="fi"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4V8Z"/></svg></span>Register in one click and cancel when plans change</li>
+        <li><span class="fi"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></span>Your account is protected with secure password hashing</li>
+      </ul>
+    </aside>
+    <section class="auth-main">
+      <div class="auth-card">
+        <h1>Welcome back</h1>
+        <p class="sub">Log in to your student account.</p>
+        <div id="form-alert" aria-live="assertive"></div>
+        <form id="login-form" novalidate>
+          <div class="field">
+            <label for="email">Email address <span class="req" aria-hidden="true">*</span></label>
+            <input class="input" id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+            <div class="field-error"></div>
+          </div>
+          <div class="field">
+            <label for="password">Password <span class="req" aria-hidden="true">*</span></label>
+            <input class="input" id="password" name="password" type="password" autocomplete="current-password" placeholder="Your password" required data-reveal>
+            <div class="field-error"></div>
+          </div>
+          <button class="btn btn-primary btn-lg btn-block" type="submit">Log in</button>
+        </form>
+        <p class="auth-switch">New to UniVibe? <a href="/register.html" id="register-link">Create an account</a></p>
+        <p class="auth-switch small">Staff member? <a href="/admin/login.html">Administrator login</a></p>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="/js/login.js"></script>
+</body>
+</html>

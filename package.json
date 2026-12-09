@@ -1,0 +1,27 @@
+{
+  "name": "univibe",
+  "version": "1.0.0",
+  "description": "UniVibe – University Events Management System for Imam Abdulrahman bin Faisal University (CSC 305 project).",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "db:setup": "node scripts/seed.js --demo",
+    "seed": "node scripts/seed.js --demo",
+    "seed:test": "node scripts/seed.js --test",
+    "test": "node --test tests/validation.test.js tests/api.test.js",
+    "test:unit": "node --test tests/validation.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "exceljs": "^4.4.0",
+    "express": "^4.21.2",
+    "express-session": "^1.18.1",
+    "mysql2": "^3.11.5"
+  },
+  "license": "UNLICENSED",
+  "private": true
+}

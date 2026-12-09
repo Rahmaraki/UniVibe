@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="/css/styles.css">
+  <title>My profile · UniVibe</title>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header id="site-header" class="site-header"></header>
+  <main id="main">
+    <div class="container">
+      <div class="page-head">
+        <h1>My profile</h1>
+        <p>View and update your personal information and password.</p>
+      </div>
+      <div class="section">
+        <div id="page-alert" aria-live="polite"></div>
+        <div class="profile-layout">
+          <aside class="card profile-summary">
+            <div class="avatar-lg" id="profile-avatar">?</div>
+            <h2 id="summary-name">&nbsp;</h2>
+            <p class="muted mb-0" id="summary-email">&nbsp;</p>
+            <p class="muted small" id="summary-phone"></p>
+            <span class="badge badge-registered">Student account</span>
+          </aside>
+
+          <div class="profile-stack">
+            <section class="card" aria-labelledby="info-title">
+              <div class="card-head"><h3 id="info-title">Personal information</h3></div>
+              <div class="card-body">
+                <div id="profile-alert" aria-live="polite"></div>
+                <form id="profile-form" novalidate>
+                  <div class="form-grid">
+                    <div class="field span-2">
+                      <label for="name">Full name <span class="req" aria-hidden="true">*</span></label>
+                      <input class="input" id="name" name="name" type="text" maxlength="100" autocomplete="name" required>
+                      <div class="field-error"></div>
+                    </div>
+                    <div class="field">
+                      <label for="email">Email address</label>
+                      <input class="input" id="email" type="email" readonly aria-describedby="email-hint">
+                      <span class="field-hint" id="email-hint">Your email identifies your account and cannot be changed.</span>
+                    </div>
+                    <div class="field">
+                      <label for="phoneNumber">Phone number <span class="muted small">(optional)</span></label>
+                      <input class="input" id="phoneNumber" name="phoneNumber" type="tel" maxlength="16" autocomplete="tel" placeholder="e.g. 0501234567 or +966501234567">
+                      <span class="field-hint">Digits only, with an optional leading +.</span>
+                      <div class="field-error"></div>
+                    </div>
+                  </div>
+                  <div class="form-actions">
+                    <button class="btn btn-primary" type="submit">Save changes</button>
+                    <button class="btn btn-ghost" type="reset">Discard changes</button>
+                  </div>
+                </form>
+              </div>
+            </section>
+
+            <section class="card" aria-labelledby="password-title">
+              <div class="card-head"><h3 id="password-title">Change password</h3></div>
+              <div class="card-body">
+                <div id="password-alert" aria-live="polite"></div>
+                <form id="password-form" novalidate>
+                  <div class="form-grid">
+                    <div class="field span-2">
+                      <label for="currentPassword">Current password <span class="req" aria-hidden="true">*</span></label>
+                      <input class="input" id="currentPassword" name="currentPassword" type="password" autocomplete="current-password" required data-reveal>
+                      <div class="field-error"></div>
+                    </div>
+                    <div class="field">
+                      <label for="newPassword">New password <span class="req" aria-hidden="true">*</span></label>
+                      <input class="input" id="newPassword" name="newPassword" type="password" autocomplete="new-password" placeholder="At least 8 characters" required data-reveal>
+                      <div class="field-error"></div>
+                    </div>
+                    <div class="field">
+                      <label for="confirmNewPassword">Confirm new password <span class="req" aria-hidden="true">*</span></label>
+                      <input class="input" id="confirmNewPassword" name="confirmNewPassword" type="password" autocomplete="new-password" required data-reveal>
+                      <div class="field-error"></div>
+                    </div>
+                  </div>
+                  <div class="form-actions">
+                    <button class="btn btn-primary" type="submit">Update password</button>
+                  </div>
+                </form>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer id="site-footer"></footer>
+  <script type="module" src="/js/profile.js"></script>
+</body>
+</html>

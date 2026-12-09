@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="/css/styles.css">
+  <title>Student Registrations · UniVibe Admin</title>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="admin-shell">
+    <aside id="admin-sidebar" class="admin-sidebar"></aside>
+    <div class="admin-main">
+      <header id="admin-topbar"></header>
+      <main id="main" class="admin-content">
+        <div class="admin-page-head">
+          <div>
+            <h1>Student Registrations</h1>
+            <p>See which students are registered for each event. Cancelled registrations are not listed.</p>
+          </div>
+        </div>
+
+        <div id="page-alert" aria-live="polite"></div>
+
+        <section class="card">
+          <div class="toolbar">
+            <label class="filter-label mb-0" for="event-select">Event</label>
+            <select class="select" id="event-select"><option value="">All events</option></select>
+            <label class="search-field">
+              <span class="sr-only">Search students</span>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <input class="input" type="search" id="student-search" placeholder="Search by student name or email">
+            </label>
+          </div>
+          <div id="selected-event"></div>
+          <div class="table-wrap">
+            <table class="data">
+              <caption class="sr-only">Registered students</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Student name</th>
+                  <th scope="col">Student email</th>
+                  <th scope="col">Event</th>
+                  <th scope="col">Registered on</th>
+                </tr>
+              </thead>
+              <tbody id="registrations-body"></tbody>
+            </table>
+          </div>
+          <div id="table-state"></div>
+          <div class="legend-note" id="registrations-count"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script type="module" src="/js/admin/registrations.js"></script>
+</body>
+</html>
